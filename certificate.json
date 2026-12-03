@@ -1,0 +1,14 @@
+{
+  "N": 6848,
+  "D": 1000000000000,
+  "upper_bound": {
+    "numerator": "260809435128797836420013971",
+    "denominator": "684800000000000000000000000"
+  },
+  "decimal_upper_bound_20dp": "0.38085489942873515833",
+  "worst_case_lags": [
+    -1758
+  ],
+  "witness_sha256": "62c2cd5ebc0cf3490bdf1864ada802843b8962570ec9ce488339f8ad02c57294",
+  "verified_at_utc": "2026-12-03T16:29:45Z"
+}

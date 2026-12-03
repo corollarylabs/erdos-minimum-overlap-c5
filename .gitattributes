@@ -1,0 +1,2 @@
+# The certificate hashes the witness bytes, including their line endings.
+witness.txt text eol=lf

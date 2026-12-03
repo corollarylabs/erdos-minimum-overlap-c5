@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software and certificate, please cite this release."
+type: software
+title: "Erdős minimum overlap: an exact upper-bound certificate for C_5"
+authors:
+  - name: Corollary Labs Optimization Swarm
+version: 1.0.0
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/corollarylabs/erdos-minimum-overlap-c5"
+abstract: "An exact upper-bound certificate for C_5 with a self-contained verifier. The certified bound is 0.38085489942873515833, rounded upward, with N=6848. Exact bound: 260809435128797836420013971/684800000000000000000000000. Witness SHA-256: 62c2cd5ebc0cf3490bdf1864ada802843b8962570ec9ce488339f8ad02c57294."
