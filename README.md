@@ -1,18 +1,28 @@
-# Erdős minimum overlap: an exact upper-bound certificate for C₅
+# Erdős minimum overlap: verified upper and lower bounds for C₅
 
-**C₅ ≤ 0.38085489942873515833** (rounded upward). The exact supremum for our 6,848-bin witness is
-`260809435128797836420013971/684800000000000000000000000`.
-It is attained at the unique grid lag `k = -1758`.
+**Verified interval: C₅ ∈ [0.380661541448, 0.380854899429].** Its width is about **0.000193358**. The new lower bound closes **89.55%** of the gap from White's 2022 lower bound (`0.379005`) to the upper bound in this release. The exact value of C₅ remains open.
+
+- **Upper bound (6,848 bins):** `C₅ ≤ 260809435128797836420013971 / 684800000000000000000000000 ≤ 0.38085489942873515833`. The witness attains this rational at the unique grid lag `k = -1758`.
+- **Continuum lower bound (246 projective-sector leaves, independently audited):** `C₅ ≥ 1522646165792671095541172458152189550785280814350226407094801182284533 / 4000000000000000893721462400000000000000000000000000000000000000000000 ≥ 0.380661541448`.
+
+[Lower-bound proof](lower-bound/PROOF.md) · [Replay guide](lower-bound/README.md) · [Independent audit](lower-bound/audit/AUDIT.md)
+
+## Replay both bounds
+
+From the repository root:
+
+```sh
+python3 verify.py
+python3 verify.py --self-test
+cd lower-bound
+OMP_NUM_THREADS=4 python3 verify_bnb.py quick/proof.json --target .3806350 --controls --jobs 3
+OMP_NUM_THREADS=8 python3 verify_bnb.py proof.json --jobs 4 --controls --control-diagonal-scale .9 --receipt /tmp/overlap-receipt.json
+cmp receipt.json /tmp/overlap-receipt.json
+```
+
+The six-leaf quick replay gives **C₅ ≥ 0.380637476547** and took about 14 seconds in the original check. Both verifiers run offline without third-party Python packages. The lower-bound verifier also needs Python 3.10+ and `g++` with OpenMP.
 
 Witness SHA-256: `62c2cd5ebc0cf3490bdf1864ada802843b8962570ec9ce488339f8ad02c57294`.
-[GitHub repository](https://github.com/corollarylabs/erdos-minimum-overlap-c5).
-
-From this directory, run `python3 verify.py` to reproduce the bound or
-`python3 verify.py --self-test` to also run the regression tests.
-No Python packages, native libraries, or network access are needed.
-
-This release provides the upper-bound certificate only. It does not
-establish the optimum and does not include a lower bound or the solver.
 
 ## Comparison (reported figures only)
 
@@ -63,4 +73,4 @@ python3 verify.py --witness W.txt --certificate C.json
 Corollary Labs Optimization Swarm. Model lineage: GPT-6.2 Astra, GPT-6.2 Sol,
 Claude Fable 5.2, and Claude Opus 5.5. The shipped witness is the exact
 scaled-integer form of Fresh Gauntlet Run 194 (score 6,191,451).
-Release version 1.0.0, dated 2026-12-03. [MIT license](LICENSE).
+Release version 1.1.0, dated 2026-12-03. [MIT license](LICENSE).
